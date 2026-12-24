@@ -1,0 +1,11 @@
+#!/bin/sh
+
+message=$(head -n 1 "$1")
+
+if [ "${#message}" -lt 10 ]; then
+    echo "Commit message is too short"
+    exit 1
+fi
+
+echo "Commit message is valid"
+exit 0
