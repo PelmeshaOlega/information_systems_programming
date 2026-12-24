@@ -10,6 +10,7 @@ EducationalClasses - сведения в расписании
 
 from datetime import date
 
+
 class EducationalClasses:
     """
     Это класс EducationalClasses.
@@ -52,7 +53,7 @@ class Materials(EducationalClasses):
         print(str(self.__students_count) + " "+ str(self.__instruments_count) + " " +
               self.__theme + " " + " ".join(self.__materials))
 
-class Factory():
+class Factory:
 
     last_date: date = date(1,1,1)
     last_teacher = ""
@@ -72,7 +73,6 @@ class Factory():
         theme = str(" ".join(info[2:info.index("материалы:")]))
         return Materials (Factory.last_date, Factory.last_audience, Factory.last_teacher, int(info[1].strip()),
                int(info[2].strip()), theme, materials_for_lessons("материалы:", info))
-    pass
 
 def extract_lines(way: str) -> list:
     with open(way, "r", encoding="utf8") as file:
