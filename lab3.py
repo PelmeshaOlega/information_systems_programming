@@ -18,4 +18,5 @@ def check_for_dependencies(all_classes: list, class_name:str):
     aggregation:list = inheritance_or_aggregation(all_classes, class_name, "o->")
     return [class_name, inheritance, aggregation]
 
-print(check_for_dependencies(extract_lines(), "B"))
+if __name__ == "__main__":
+    print(check_for_dependencies(extract_lines(), "B"))
